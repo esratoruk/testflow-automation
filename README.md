@@ -44,7 +44,14 @@ mvn clean test
 
 ### Belirli bir test sınıfını çalıştır
 ```bash
+# Giriş testleri
 mvn test -Dtest=LoginTest
+
+# Kayıt testleri
+mvn test -Dtest=RegisterTest
+
+# Framework doğrulama testi
+mvn test -Dtest=FrameworkTest
 ```
 
 ### Belirli bir tarayıcı ile çalıştır
@@ -69,7 +76,8 @@ src/
     └── resources/
         ├── config.properties   # Yapılandırma ayarları
         ├── data/
-        │   └── users.json      # Email ve şifre test verileri
+        │   ├── users.json          # Giriş test verileri
+        │   └── register-users.json # Kayıt test verileri
         └── testng.xml          # TestNG suite yapılandırması
 ```
 
@@ -77,8 +85,9 @@ src/
 
 ### config.properties
 ```properties
-# QTrip uygulaması URL'si
-baseUrl=https://qtripdynamic-qa-frontend.vercel.app/pages/login.html
+# QTrip uygulaması URL'leri
+baseUrl=https://qtripdynamic-qa-frontend.vercel.app/pages/login
+registerUrl=https://qtripdynamic-qa-frontend.vercel.app/pages/register/
 
 # Tarayıcı yapılandırması
 browser=chrome
@@ -113,6 +122,7 @@ Test yürütme raporları şu konumlarda oluşturulur:
 
 ### Sayfa Nesneleri
 - **LoginPage**: QTrip giriş sayfası etkileşimlerini yönetir
+- **RegisterPage**: QTrip kayıt sayfası etkileşimlerini yönetir
 
 ### Yardımcı Araçlar
 - **ConfigReader**: Properties dosyalarından yapılandırma okur
@@ -120,7 +130,28 @@ Test yürütme raporları şu konumlarda oluşturulur:
 
 ##  Test Kapsamı
 
-- **Framework Doğrulama**: Doğru framework kurulumunu sağlar
-- **Giriş İşlevselliği**: Birden fazla test veri seti ile kullanıcı kimlik doğrulamasını test eder
+### Framework Doğrulama
+- Framework kurulumunu ve tarayıcı başlatılmasını doğrular
+- Yapılandırma yükleme işlemlerini test eder
+
+### Giriş Testleri (LoginTest)
+- ✅ **Pozitif Test**: Geçerli email ve şifre ile başarılı giriş
+- ❌ **Negatif Testler**: 
+  - Geçersiz email/şifre kombinasyonları
+  - Hatalı email formatı
+  - Kayıtlı olmayan kullanıcılar
+
+### Kayıt Testleri (RegisterTest)
+- ✅ **Pozitif Testler**: Geçerli bilgilerle yeni kullanıcı kaydı
+  - Email, şifre ve şifre onayı doğrulaması
+  - Güçlü şifre gerekliliği (özel karakter + rakam)
+- ❌ **Duplicate Testler**: 
+  - Zaten kayıtlı email ile kayıt denemesi
+  - Duplicate kullanıcı kontrolü
+- ❌ **Negatif Testler**:
+  - Boş email alanı
+  - Geçersiz email formatı
+  - Şifre uyumsuzluğu (password ≠ confirmPassword)
+  - Zayıf şifre (özel karakter veya rakam eksik)
 
 ---

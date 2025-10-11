@@ -1,0 +1,56 @@
+{
+  "validUsers": [
+    { 
+      "email": "newuser1@qtrip.com", 
+      "password": "TestPass123!", 
+      "confirmPassword": "TestPass123!", 
+      "expectedResult": "success" 
+    },
+    { 
+      "email": "newuser2@qtrip.com", 
+      "password": "TestPass456!", 
+      "confirmPassword": "TestPass456!", 
+      "expectedResult": "success" 
+    }
+  ],
+  "duplicateUsers": [
+    { 
+      "email": "esratoruk@hotmail.com", 
+      "password": "test1234", 
+      "confirmPassword": "test1234", 
+      "expectedResult": "failure" 
+    },
+    { 
+      "email": "test@qtrip.com", 
+      "password": "TestPass123!", 
+      "confirmPassword": "TestPass123!", 
+      "expectedResult": "failure" 
+    }
+  ],
+  "invalidUsers": [
+    { 
+      "email": "", 
+      "password": "TestPass123!", 
+      "confirmPassword": "TestPass123!", 
+      "expectedResult": "failure" 
+    },
+    { 
+      "email": "invalid-email", 
+      "password": "TestPass123!", 
+      "confirmPassword": "TestPass123!", 
+      "expectedResult": "failure" 
+    },
+    { 
+      "email": "test@qtrip.com", 
+      "password": "TestPass123!", 
+      "confirmPassword": "DifferentPass!", 
+      "expectedResult": "failure" 
+    },
+    { 
+      "email": "test@qtrip.com", 
+      "password": "short", 
+      "confirmPassword": "short", 
+      "expectedResult": "failure" 
+    }
+  ]
+}
