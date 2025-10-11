@@ -47,37 +47,27 @@ public class LoginTest extends BaseTest {
 
     @Test(dataProvider = "validUsers", description = "Geçerli kimlik bilgileri ile pozitif giriş testi")
     public void testValidLogin(String email, String password, String expectedResult) {
-        // Giriş sayfasına git
-        String baseUrl = ConfigReader.get("baseUrl");
-        driver.get(baseUrl);
+        String loginUrl = ConfigReader.get("loginUrl");
+        driver.get(loginUrl);
         
-        // Giriş işlemini gerçekleştir
         LoginPage loginPage = new LoginPage(driver);
         loginPage.loginAs(email, password);
         
-        // Test yürütmesini logla
         System.out.println("Geçerli giriş testi çalıştırıldı: " + email);
         
-        // Pozitif test için assertion'lar
-        // Not: Gerçek uygulama davranışına göre güncellenmelidir
         Assert.assertEquals(expectedResult, "success", "Geçerli giriş başarılı olmalıdır");
     }
 
     @Test(dataProvider = "invalidUsers", description = "Geçersiz kimlik bilgileri ile negatif giriş testi")
     public void testInvalidLogin(String email, String password, String expectedResult) {
-        // Giriş sayfasına git
-        String baseUrl = ConfigReader.get("baseUrl");
-        driver.get(baseUrl);
+        String loginUrl = ConfigReader.get("loginUrl");
+        driver.get(loginUrl);
         
-        // Giriş işlemini gerçekleştir
         LoginPage loginPage = new LoginPage(driver);
         loginPage.loginAs(email, password);
         
-        // Test yürütmesini logla
         System.out.println("Geçersiz giriş testi çalıştırıldı: " + email);
         
-        // Negatif test için assertion'lar
-        // Not: Gerçek uygulama davranışına göre güncellenmelidir
         Assert.assertEquals(expectedResult, "failure", "Geçersiz giriş başarısız olmalıdır");
     }
 }

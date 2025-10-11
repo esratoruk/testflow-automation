@@ -1,0 +1,32 @@
+{
+  "validSearchTerms": [
+    {
+      "term": "Cycling",
+      "expectedBehavior": "Cycling içeren adventures gösterilmeli",
+      "shouldReduceResults": true
+    },
+    {
+      "term": "Beach",
+      "expectedBehavior": "Beach içeren adventures gösterilmeli",
+      "shouldReduceResults": true
+    },
+    {
+      "term": "Hillside",
+      "expectedBehavior": "Hillside içeren adventures gösterilmeli",
+      "shouldReduceResults": true
+    }
+  ],
+  "invalidSearchTerms": [
+    {
+      "term": "NonExistentAdventure12345",
+      "expectedBehavior": "Sonuç bulunamaz",
+      "shouldReduceResults": true
+    },
+    {
+      "term": "",
+      "expectedBehavior": "Tüm sonuçlar gösterilmeli",
+      "shouldReduceResults": false
+    }
+  ],
+  "note": "Search adventures özelliği localStorage cache sorunu nedeniyle şu an çalışmıyor. Testler skip edilebilir."
+}
