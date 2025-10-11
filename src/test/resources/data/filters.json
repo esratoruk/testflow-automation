@@ -1,0 +1,66 @@
+{
+  "durationFilters": [
+    {
+      "displayName": "0-2 Hours",
+      "value": "0-2",
+      "description": "Kısa süreli aktiviteler"
+    },
+    {
+      "displayName": "2-6 Hours",
+      "value": "2-6",
+      "description": "Orta süreli aktiviteler"
+    },
+    {
+      "displayName": "6-12 Hours",
+      "value": "6-12",
+      "description": "Uzun süreli aktiviteler"
+    },
+    {
+      "displayName": "12+ Hours",
+      "value": "12-99",
+      "description": "Tam gün aktiviteler"
+    }
+  ],
+  "categoryFilters": [
+    {
+      "displayName": "Cycling Routes",
+      "value": "Cycling",
+      "description": "Bisiklet turları"
+    },
+    {
+      "displayName": "Hillside Getaways",
+      "value": "Hillside",
+      "description": "Tepe kaçamakları"
+    },
+    {
+      "displayName": "Serene Beaches",
+      "value": "Beaches",
+      "description": "Sakin plajlar"
+    },
+    {
+      "displayName": "Party Spots",
+      "value": "Party",
+      "description": "Parti noktaları"
+    }
+  ],
+  "testScenarios": [
+    {
+      "testName": "Duration ve Category kombinasyonu",
+      "duration": "2-6 Hours",
+      "category": "Cycling Routes",
+      "expectedBehavior": "Sonuç sayısı azalmalı"
+    },
+    {
+      "testName": "Sadece Duration filtresi",
+      "duration": "0-2 Hours",
+      "category": "",
+      "expectedBehavior": "Sadece duration filtrelenmeli"
+    },
+    {
+      "testName": "Sadece Category filtresi",
+      "duration": "",
+      "category": "Hillside Getaways",
+      "expectedBehavior": "Sadece category filtrelenmeli"
+    }
+  ]
+}

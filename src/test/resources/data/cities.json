@@ -1,0 +1,22 @@
+{
+  "cities": [
+    {
+      "name": "bengaluru",
+      "displayName": "Bengaluru",
+      "expectedAdventureCount": 9,
+      "description": "Bengaluru şehri adventure testleri için"
+    },
+    {
+      "name": "singapore",
+      "displayName": "Singapore",
+      "expectedAdventureCount": 8,
+      "description": "Singapore şehri adventure testleri için"
+    },
+    {
+      "name": "malaysia",
+      "displayName": "Malaysia",
+      "expectedAdventureCount": 7,
+      "description": "Malaysia şehri adventure testleri için"
+    }
+  ]
+}
