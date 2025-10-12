@@ -1,0 +1,33 @@
+{
+  "reservations": [
+    {
+      "customerName": "QA User",
+      "persons": 2,
+      "city": "bengaluru"
+    },
+    {
+      "customerName": "Test Traveler",
+      "persons": 3,
+      "city": "singapore"
+    },
+    {
+      "customerName": "Adventure Seeker",
+      "persons": 1,
+      "city": "malaysia"
+    }
+  ],
+  "cancelTestData": {
+    "customerName": "Cancel User",
+    "persons": 1,
+    "city": "bengaluru"
+  },
+  "validationTestData": {
+    "customerName": "Test User",
+    "city": "bengaluru",
+    "validDate": "2024-12-31",
+    "pastDate": "2020-01-01",
+    "persons": 2,
+    "zeroPersons": 0
+  }
+}
+

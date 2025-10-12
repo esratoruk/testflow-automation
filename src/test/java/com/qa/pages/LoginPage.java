@@ -19,6 +19,14 @@ public class LoginPage extends BasePage {
     }
 
     /**
+     * Login sayfasını açar
+     * @param url açılacak URL
+     */
+    public void open(String url) {
+        driver.get(url);
+    }
+
+    /**
      * Email alanına metin yazar
      * @param email yazılacak email adresi
      */
@@ -39,6 +47,11 @@ public class LoginPage extends BasePage {
      */
     public void clickLogin() {
         click(loginBtn);
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     /**
