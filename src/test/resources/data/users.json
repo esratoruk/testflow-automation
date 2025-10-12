@@ -3,7 +3,7 @@
     { "email": "esratoruk@hotmail.com", "password": "test1234", "expectedResult": "success" }
   ],
   "invalidUsers": [
-    { "email": "wrong@example.com", "password": "WrongPass123!", "expectedResult": "failure" },
+    { "email": "esratoruk@hotmail.com", "password": "WrongPass123!", "expectedResult": "failure" },
     { "email": "invalid-email", "password": "Pass1234!", "expectedResult": "failure" },
     { "email": "testuser@qtrip.com", "password": "wrongpassword", "expectedResult": "failure" }
   ]
